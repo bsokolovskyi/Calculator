@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+  <main class="calculator" role="application" aria-label="Calculator">
+    <!-- Display: expression line (optional) + current value + Copy -->
+    <div class="display-wrap">
+      <div class="display">
+        <div class="expression" id="expression" aria-live="polite"></div>
+        <div class="value" id="display" aria-live="polite" aria-label="Current value">0</div>
+      </div>
+      <button type="button" class="btn-copy" id="btn-copy" aria-label="Copy result to clipboard">Copy</button>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn btn-action" id="btn-clear" aria-label="Clear all">C</button>
+      <button type="button" class="btn btn-action" id="btn-backspace" aria-label="Backspace">⌫</button>
+      <button type="button" class="btn btn-operator" data-op="/">/</button>
+      <button type="button" class="btn btn-operator" data-op="*">×</button>
+
+      <button type="button" class="btn btn-digit" data-digit="7">7</button>
+      <button type="button" class="btn btn-digit" data-digit="8">8</button>
+      <button type="button" class="btn btn-digit" data-digit="9">9</button>
+      <button type="button" class="btn btn-operator" data-op="-">−</button>
+
+      <button type="button" class="btn btn-digit" data-digit="4">4</button>
+      <button type="button" class="btn btn-digit" data-digit="5">5</button>
+      <button type="button" class="btn btn-digit" data-digit="6">6</button>
+      <button type="button" class="btn btn-operator" data-op="+">+</button>
+
+      <button type="button" class="btn btn-digit" data-digit="1">1</button>
+      <button type="button" class="btn btn-digit" data-digit="2">2</button>
+      <button type="button" class="btn btn-digit" data-digit="3">3</button>
+      <button type="button" class="btn btn-equals" id="btn-equals" aria-label="Equals">=</button>
+
+      <button type="button" class="btn btn-digit btn-wide" data-digit="0">0</button>
+      <button type="button" class="btn btn-digit" data-digit=".">.</button>
+      <button type="button" class="btn btn-percent" id="btn-percent" aria-label="Percent">%</button>
+    </div>
+  </main>
+  <aside class="history" aria-label="Calculation history">
+    <h2 class="history-title">History</h2>
+    <ul class="history-list" id="history-list" aria-live="polite"></ul>
+  </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+---
+description: Baseline instructions for the calculator app (vanilla HTML/CSS/JS)
+alwaysApply: true
+---
+
+# Calculator App – Baseline Instructions
+
+**Source:** `calculator-prompts.md` (full prompts and command templates).
+
+## Scope
+- Work only with: `index.html`, `styles.css`, `app.js` unless asked otherwise.
+- Vanilla stack only: no frameworks or external libraries.
+
+## Code & Behavior
+- Readable, commented code; small functions, meaningful names.
+- Do not break existing behavior; for risky changes, explain risk and suggest a safe approach.
+- Edge cases: multiple dots in one number, operator chaining, division by zero, backspace, clear/reset.
+
+## Accessibility
+- Buttons keyboard-reachable; visible focus state.
+- `aria-label` for non-text buttons (C, backspace, =).
+
+## Keyboard
+- Digits 0–9, operators + - * /, Enter (=), Backspace, Escape (clear).
+
+## UI
+- Responsive (mobile width); hover/active states and clear spacing.
+- Display: current value; optional smaller “expression” line.
+
+## Output
+- Propose changes with: files to change, exact patches (or full file), short manual test checklist.
+- Return code in separate sections per file; if only one file changes, output only that file.
