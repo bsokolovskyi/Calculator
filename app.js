@@ -15,6 +15,7 @@ const displayEl = document.getElementById('display');
 const expressionEl = document.getElementById('expression');
 const historyListEl = document.getElementById('history-list');
 const copyBtnEl = document.getElementById('btn-copy');
+const clearHistoryBtnEl = document.getElementById('btn-clear-history');
 
 // --- History (last 10 entries: { expression, result }) ---
 const HISTORY_MAX = 10;
@@ -212,27 +213,36 @@ function addToHistory(expr, result) {
   renderHistory();
 }
 
-/** Rebuild the history list in the DOM; each item click restores its result to the display. */
+/** Rebuild the history list in the DOM; each item click restores its result to the display. Updates Clear History button disabled state. */
 function renderHistory() {
   historyListEl.innerHTML = '';
   if (history.length === 0) {
-    const empty = document.createElement('p');
+    const empty = document.createElement('li');
     empty.className = 'history-empty';
     empty.textContent = 'No calculations yet';
     historyListEl.appendChild(empty);
-    return;
+  } else {
+    history.forEach((entry) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'history-item';
+      btn.setAttribute('data-result', entry.result);
+      btn.textContent = entry.expression + ' ' + entry.result;
+      btn.setAttribute('aria-label', `Restore result ${entry.result}`);
+      li.appendChild(btn);
+      historyListEl.appendChild(li);
+    });
   }
-  history.forEach((entry) => {
-    const li = document.createElement('li');
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'history-item';
-    btn.setAttribute('data-result', entry.result);
-    btn.textContent = entry.expression + ' ' + entry.result;
-    btn.setAttribute('aria-label', `Restore result ${entry.result}`);
-    li.appendChild(btn);
-    historyListEl.appendChild(li);
-  });
+  clearHistoryBtnEl.disabled = history.length === 0;
+  clearHistoryBtnEl.setAttribute('aria-disabled', String(history.length === 0));
+}
+
+/** Clear all history entries. Does not change display, expression, or calculator state. */
+function clearHistory() {
+  if (history.length === 0) return;
+  history = [];
+  renderHistory();
 }
 
 /** Restore display to the given result (used when a history item is clicked). */
@@ -285,6 +295,7 @@ function bindButtons() {
   document.getElementById('btn-equals').addEventListener('click', inputEquals);
   document.getElementById('btn-percent').addEventListener('click', inputPercent);
   copyBtnEl.addEventListener('click', copyResult);
+  clearHistoryBtnEl.addEventListener('click', clearHistory);
 
   document.querySelectorAll('.btn-digit').forEach((btn) => {
     btn.addEventListener('click', () => {

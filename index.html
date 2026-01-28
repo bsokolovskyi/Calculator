@@ -45,7 +45,10 @@
     </div>
   </main>
   <aside class="history" aria-label="Calculation history">
-    <h2 class="history-title">History</h2>
+    <div class="history-header">
+      <h2 class="history-title">History</h2>
+      <button type="button" class="btn-clear-history" id="btn-clear-history" aria-label="Clear history" aria-disabled="true" disabled>Clear</button>
+    </div>
     <ul class="history-list" id="history-list" aria-live="polite"></ul>
   </aside>
   </div>
